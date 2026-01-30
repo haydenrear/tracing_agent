@@ -12,6 +12,14 @@ tasks.register("prepareKotlinBuildScriptModel")
 
 val vC = project.extensions.getByType(BuildSrcVersionCatalogCollector::class.java)
 
+var utilLib = ""
+
+if (project.parent?.name?.contains("multi_agent_ide_parent") ?: false) {
+    utilLib = ":multi_agent_ide_java_parent"
+} else {
+    utilLib = ""
+}
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-docker-compose")
     implementation("org.springframework.boot:spring-boot-starter-web")
@@ -49,7 +57,7 @@ dependencies {
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 
-    implementation(project(":utilitymodule"))
+    implementation(project("${utilLib}:utilitymodule"))
 
 //    implementation(project(":tracing_apt"))
 //    annotationProcessor(project(":tracing_apt")) {
